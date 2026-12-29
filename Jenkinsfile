@@ -30,6 +30,12 @@ pipeline {
                 bat 'mvn verify'
             }
         }
+        
+        stage('Generate SonarQube Test Report') {
+    		steps {
+        		bat 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File convert-test-results.ps1'
+    }
+}
 
         stage('Package Application') {
             steps {

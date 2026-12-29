@@ -20,6 +20,10 @@
 		<sonar.coverage.jacoco.xmlReportPaths>
 			target/site/jacoco/jacoco.xml
 		</sonar.coverage.jacoco.xmlReportPaths>
+
+		<sonar.testExecutionReportPaths>
+			target/sonar-test-execution.xml
+		</sonar.testExecutionReportPaths>
 	</properties>
 
 	<dependencies>
