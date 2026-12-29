@@ -37,13 +37,13 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('LocalSonarQube') {
-                    bat 'bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar''
-                }
-            }
+		stage('SonarQube Analysis') {
+    		steps {
+        		withSonarQubeEnv('LocalSonarQube') {
+            		bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar'
         }
+    }
+}
         
         stage('Quality Gate') {
     		steps {
