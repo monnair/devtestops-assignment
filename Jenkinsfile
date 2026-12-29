@@ -27,7 +27,7 @@ pipeline {
 
         stage('Execute TestNG Tests') {
             steps {
-                bat 'mvn test'
+                bat 'mvn verify'
             }
         }
 
