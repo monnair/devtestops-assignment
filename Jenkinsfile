@@ -44,14 +44,24 @@ pipeline {
                 }
             }
         }
-
+        
         stage('Quality Gate') {
+    		steps {
+        withSonarQubeEnv('LocalSonarQube') {
+            timeout(time: 10, unit: 'MINUTES') {
+                bat 'powershell.exe -NoProfile -NonInteractive -File check-quality-gate.ps1'
+            }
+        }
+    }
+}
+
+        /*stage('Quality Gate') {
             steps {
                 timeout(time: 10, unit: 'MINUTES') {
                     waitForQualityGate abortPipeline: true
                 }
             }
-        }
+        }*/
 
     }
 
