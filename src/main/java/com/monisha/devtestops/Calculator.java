@@ -27,7 +27,7 @@ public class Calculator {
     public static void main(String[] args) {
         Calculator calculator = new Calculator();
 
-        System.out.println("DevTestOps Sample Application");
+        System.out.println("DevTestOps Application - Updated Build");
         System.out.println("Addition Result: "
                 + calculator.add(10, 5));
     }
