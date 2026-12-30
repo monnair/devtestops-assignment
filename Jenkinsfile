@@ -66,6 +66,11 @@ pipeline {
 
         always {
             junit 'target/surefire-reports/TEST-*.xml'
+
+        testNG(
+            reportFilenamePattern:
+                'target/surefire-reports/testng-results.xml'
+        )
         }
 
         success {
