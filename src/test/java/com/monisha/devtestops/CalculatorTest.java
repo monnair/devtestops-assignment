@@ -7,6 +7,7 @@ public class CalculatorTest {
 
     private final Calculator calculator = new Calculator();
 
+    // Verify Jenkins Pipeline SCM polling
     @Test
     public void testAddition() {
         Assert.assertEquals(calculator.add(10, 5), 15);
