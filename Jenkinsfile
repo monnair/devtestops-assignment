@@ -69,7 +69,7 @@ pipeline {
 
         testNG(
             reportFilenamePattern:
-                '**/testng-results.xml'
+                'target/surefire-reports/TEST-*.xml'
         )
         }
 
