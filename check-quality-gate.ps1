@@ -50,9 +50,20 @@ for ($i = 0; $i -lt 60; $i++) {
         break
     }
 
-    if ($task.task.status -in @("FAILED", "CANCELED")) {
-        throw "SonarQube analysis processing failed."
+if ($task.task.status -in @("FAILED", "CANCELED")) {
+
+    $taskStatus = $task.task.status
+    $taskError = $task.task.errorMessage
+
+    Write-Host "SonarQube Compute Engine Task ID: $taskId"
+    Write-Host "SonarQube Task Status: $taskStatus"
+
+    if ($taskError) {
+        Write-Host "SonarQube Task Error: $taskError"
     }
+
+    throw "SonarQube analysis processing failed."
+}
 
     Start-Sleep -Seconds 5
 }
