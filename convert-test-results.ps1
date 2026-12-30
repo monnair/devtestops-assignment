@@ -37,7 +37,7 @@ try {
 
         $writer.WriteStartElement("file")
 
-        $testClass = $report.testsuite.name
+		$testClass = @($report.testsuite.testcase)[0].classname
 
         $writer.WriteAttributeString(
             "path",
