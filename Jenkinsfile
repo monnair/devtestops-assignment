@@ -49,10 +49,7 @@ pipeline {
             		bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=devTestOps-assignment-pipeline'
         }
     }
-}
-}
-}
-        
+}        
         stage('Quality Gate') {
     		steps {
         withSonarQubeEnv('LocalSonarQube') {
@@ -62,16 +59,6 @@ pipeline {
         }
     }
 }
-
-        /*stage('Quality Gate') {
-            steps {
-                timeout(time: 10, unit: 'MINUTES') {
-                    waitForQualityGate abortPipeline: true
-                }
-            }
-        }*/
-
-    }
 
     post {
 
