@@ -46,9 +46,11 @@ pipeline {
 		stage('SonarQube Analysis') {
     		steps {
         		withSonarQubeEnv('LocalSonarQube') {
-            		bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar'
+            		bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=devTestOps-assignment-pipeline'
         }
     }
+}
+}
 }
         
         stage('Quality Gate') {
